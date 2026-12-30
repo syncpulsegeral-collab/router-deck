@@ -12,7 +12,7 @@ services:
       - APP_PASSWORD=DefineAquiUmaPasswordForte
       - IDLE_TIMEOUT_MINUTES=10
     x-casaos:
-      icon: https://raw.githubusercontent.com/syncpulsegeral-collab/router-deck/main/icon.svg
+      icon: https://raw.githubusercontent.com/syncpulsegeral-collab/router-deck/main/icon.png
       envs:
         - container: APP_PASSWORD
           description:
