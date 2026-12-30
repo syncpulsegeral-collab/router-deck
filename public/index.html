@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RouterDeck</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Ecrã de Login (só aparece se APP_PASSWORD estiver definido) -->
+  <div id="authScreen" class="auth-screen hidden">
+    <form id="authForm" class="card auth-card">
+      <h2>RouterDeck</h2>
+      <p class="muted">Introduz a password de acesso para gerir os routers.</p>
+      <input type="password" id="authPassword" placeholder="Password" required autofocus>
+      <div id="authError" class="error-text hidden"></div>
+      <button type="submit" class="btn primary full">Entrar</button>
+    </form>
+  </div>
+
+  <!-- Interface Principal -->
+  <div id="appShell" class="shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="brand">RouterDeck</span>
+        <select id="routerSelect" aria-label="Selecionar Router">
+          <option value="">-- Selecionar Router --</option>
+        </select>
+        <button id="btnConnect" class="btn primary" title="Abrir router selecionado">Ligar</button>
+      </div>
+
+      <div class="topbar-center">
+        <span id="statusDot" class="dot idle"></span>
+        <span id="statusText" class="status-text">Em espera</span>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btnBack" class="btn" title="Página anterior">Voltar</button>
+        <button id="btnReload" class="btn" title="Recarregar página">Recarregar</button>
+        <button id="btnAutoLogin" class="btn" title="Tentar preencher login novamente">Auto-Login</button>
+        <button id="btnManage" class="btn">Configurar</button>
+        <button id="btnLogout" class="btn hidden">Sair</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div id="emptyState" class="empty-state">
+        <div class="card">
+          <h3>Bem-vindo ao RouterDeck</h3>
+          <p class="muted">Seleciona um router na barra superior ou adiciona um novo equipamento (MEO, ASUS, TP-Link, OpenWrt, etc.).</p>
+          <button id="btnEmptyAdd" class="btn primary">+ Adicionar Router</button>
+        </div>
+      </div>
+
+      <iframe id="vncFrame" class="vnc-frame hidden" title="Firmware do Router"></iframe>
+    </main>
+  </div>
+
+  <!-- Modal de Gestão de Routers -->
+  <div id="manageModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h3>Gerir Routers</h3>
+        <button id="btnCloseModal" class="btn-icon">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="router-list-section">
+          <div class="section-header">
+            <span>Dispositivos Guardados</span>
+            <button id="btnNewRouter" class="btn small primary">+ Novo</button>
+          </div>
+          <ul id="routerList" class="router-list"></ul>
+        </div>
+
+        <form id="routerForm" class="router-form">
+          <input type="hidden" id="editId">
+          <label>
+            Nome do Equipamento
+            <input type="text" id="fieldName" placeholder="Ex: Router MEO (Bridge)" required>
+          </label>
+          <label>
+            Endereço (IP ou URL)
+            <input type="text" id="fieldUrl" placeholder="Ex: http://192.168.1.254" required>
+          </label>
+          <div class="grid-2">
+            <label>
+              Utilizador (opcional)
+              <input type="text" id="fieldUser" placeholder="Ex: meo / admin">
+            </label>
+            <label>
+              Password
+              <input type="password" id="fieldPass" placeholder="••••••••">
+            </label>
+          </div>
+
+          <div class="checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="fieldAutoLogin" checked>
+              Tentar Auto-Login ao abrir
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="fieldIgnoreSsl" checked>
+              Ignorar erros de certificado HTTPS
+            </label>
+          </div>
+
+          <details class="advanced-box">
+            <summary>Opções Avançadas (Seletores CSS opcionais)</summary>
+            <p class="muted small-text">Preenche apenas se o auto-login automático falhar num firmware específico.</p>
+            <label>
+              Seletor CSS do Utilizador
+              <input type="text" id="fieldSelUser" placeholder="Ex: #username">
+            </label>
+            <label>
+              Seletor CSS da Password
+              <input type="text" id="fieldSelPass" placeholder="Ex: #password">
+            </label>
+            <label>
+              Seletor CSS do Botão Entrar
+              <input type="text" id="fieldSelSubmit" placeholder="Ex: button[type='submit']">
+            </label>
+          </details>
+
+          <div class="form-actions">
+            <button type="button" id="btnDeleteRouter" class="btn danger hidden">Eliminar</button>
+            <div style="flex:1"></div>
+            <button type="submit" class="btn primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

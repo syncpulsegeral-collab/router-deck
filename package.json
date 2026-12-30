@@ -1,0 +1,14 @@
+{
+  "name": "router-deck",
+  "version": "1.0.0",
+  "description": "Gestor universal de routers com browser embebido e auto-login",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "http-proxy": "^1.18.1",
+    "playwright": "^1.50.0"
+  }
+}

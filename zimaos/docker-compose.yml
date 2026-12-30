@@ -1,0 +1,41 @@
+name: router-deck
+services:
+  router-deck:
+    image: teu-user-dockerhub/router-deck:1.0.0
+    container_name: router-deck
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - /DATA/AppData/router-deck/data:/data
+    environment:
+      - APP_PASSWORD=DefineAquiUmaPasswordForte
+      - IDLE_TIMEOUT_MINUTES=10
+    x-casaos:
+      envs:
+        - container: APP_PASSWORD
+          description:
+            en_us: Password required to access RouterDeck
+        - container: IDLE_TIMEOUT_MINUTES
+          description:
+            en_us: Minutes before closing idle browser
+      ports:
+        - container: "8080"
+          description:
+            en_us: WebUI HTTP Port
+      volumes:
+        - container: /data
+          description:
+            en_us: Encrypted router configurations
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  main: router-deck
+  author: Teu Nome
+  category: Network
+  description:
+    en_us: Universal router dashboard with embedded browser and auto-login.
+  port_map: "8080"
+  title:
+    en_us: RouterDeck
