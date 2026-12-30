@@ -1,7 +1,7 @@
 name: router-deck
 services:
   router-deck:
-    image: teu-user-dockerhub/router-deck:1.0.0
+    image: image: ghcr.io/syncpulsegeral-collab/router-deck:1.0.0
     container_name: router-deck
     restart: unless-stopped
     ports:
@@ -12,6 +12,7 @@ services:
       - APP_PASSWORD=DefineAquiUmaPasswordForte
       - IDLE_TIMEOUT_MINUTES=10
     x-casaos:
+      icon: https://raw.githubusercontent.com/syncpulsegeral-collab/router-deck/main/icon.svg
       envs:
         - container: APP_PASSWORD
           description:
